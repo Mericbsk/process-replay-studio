@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Process Replay Studio</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><small>OPERATIONS ANALYTICS</small><h1>Process Replay Studio</h1><p>Replay event logs and explore the effect of shorter transition times.</p></header>
+<main><aside><h2>Event log</h2><p>CSV with case_id, activity, timestamp. Include timezone offsets.</p><textarea id="csv" aria-label="Event log CSV"></textarea>
+<div class="actions"><button id="sample">Load example</button><button id="analyze" class="primary">Analyze</button></div><hr>
+<h2>Scenario</h2><label for="activity">Reduce lag after</label><select id="activity"><option value="">No change</option></select>
+<label for="reduction">Reduction <b id="percent">0%</b></label><input id="reduction" type="range" min="0" max="90" value="0" step="5">
+<p>Assumes each outgoing interval from the selected activity is shortened by the chosen percentage.</p>
+<p id="status" role="status"></p><button id="export">Export analysis</button></aside>
+<section class="workspace"><div class="metrics"><article><small>CASES</small><b id="count">—</b></article><article><small>BASELINE MEDIAN</small><b id="baseline">—</b></article><article><small>SCENARIO MEDIAN</small><b id="scenario">—</b></article></div>
+<div class="panel"><div class="head"><div><small>PROCESS MAP</small><h2>Activity transitions</h2></div><span id="casecount"></span></div>
+<svg id="map" viewBox="0 0 900 390" role="img" aria-label="Activity transition diagram"></svg>
+<div class="head"><div><small>CASE REPLAY</small><h2>Timeline</h2></div><select id="case" aria-label="Case to replay"></select></div>
+<div class="actions"><button id="play">▶ Play</button><input id="scrub" aria-label="Replay progress" type="range" min="0" max="1000" value="0"><b id="time">0 min</b></div></div>
+<div class="panel"><small>BOTTLENECKS</small><h2>Transition delays</h2><p>Ranked by total elapsed time between events.</p><div id="edges"></div></div>
+</section></main><script src="/app.js"></script></body></html>
